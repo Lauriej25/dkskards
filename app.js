@@ -17,7 +17,7 @@ export const ICONS = {
 };
 
 const NAV = [
-  ['shop', 'Shop', 'shop.html'],
+  ['shop', 'Catalogue', 'shop.html'],
   ['market', 'Market', 'market.html'],
   ['hunt', 'Card Hunt', 'index.html#hunt', 'Hunt'],
   ['members', 'Membership', 'index.html#membership', 'Members']
@@ -29,6 +29,12 @@ export async function boot(page) {
   applyLamp(cfg);
   renderTop(page);
   renderLive(cfg.tickerItems || []);
+  if (cfg.previewMode) {
+    const note = document.createElement('p');
+    note.className = 'site-preview';
+    note.textContent = 'Collector preview · Stock and orders are pending confirmation.';
+    document.querySelector('[data-chrome="top"]')?.append(note);
+  }
   renderTabbar(page);
   renderFoot(cfg);
   applyCopy(cfg);
@@ -148,18 +154,18 @@ function renderFoot(cfg) {
       <div class="foot-grid">
         <div>
           <a class="logo" href="index.html" aria-label="DKsKards home"><span class="logo-chip">DK</span><span>DKsKards</span></a>
-          <p class="muted small" style="margin-top:12px;max-width:36ch">Graded Pokémon slabs, hand-picked in Australia. Every price in AUD.</p>
+          <p class="muted small" style="margin-top:12px;max-width:36ch">Graded Pokémon cards and vintage singles for Australian collectors.</p>
           ${email ? `<p class="small" style="margin-top:8px"><a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></p>` : ''}
         </div>
         <nav aria-label="Footer">
-          <a href="shop.html">Shop</a><a href="market.html">Market</a><a href="index.html#hunt">Card Hunt</a><a href="index.html#membership">Membership</a>
+          <a href="shop.html">Catalogue</a><a href="market.html">Market</a><a href="index.html#hunt">Card Hunt</a><a href="index.html#membership">Membership</a>
         </nav>
         <nav aria-label="Trust">
-          <a href="index.html#verify">Check a cert</a><a href="index.html#hunt">Portfolio audit</a><a href="dashboard.html" rel="nofollow">Admin</a>
+          <a href="index.html#verify">Check a cert</a><a href="index.html#hunt">Portfolio audit</a>
         </nav>
       </div>
       <p class="disclaimer">${escapeHtml(cfg.copy.disclaimer)}</p>
-      <p class="muted small" style="margin-top:8px">${escapeHtml(cfg.copy.abn)} · © ${new Date().getFullYear()} DKsKards</p>
+      <p class="muted small" style="margin-top:8px">${cfg.copy.abn ? `${escapeHtml(cfg.copy.abn)} · ` : ''}© ${new Date().getFullYear()} DKsKards</p>
     </div>
   </footer>`;
 }
@@ -176,7 +182,7 @@ export function wireDialog(dlg) {
 
 function initSearch(cfg) {
   const items = [
-    ...forSale(cfg).map(l => ({ name: l.title, meta: `${l.subtitle} · ${gradeText(l)}`, right: fmtAUD(l.priceAUD), href: `card.html?id=${encodeURIComponent(l.id)}` })),
+    ...forSale(cfg).map(l => ({ name: l.title, meta: `${l.subtitle} · ${gradeText(l)}`, right: l.priceAUD == null ? 'Preview' : fmtAUD(l.priceAUD), href: `card.html?id=${encodeURIComponent(l.id)}` })),
     ...(cfg.inventory || []).map(i => ({ name: i.name, meta: `${i.set} · ${i.grader} ${i.grade} · market`, right: fmtAUD(i.history?.at(-1)?.aud), href: `market.html#${encodeURIComponent(i.id)}` }))
   ];
   const dlg = document.createElement('dialog');
@@ -220,15 +226,15 @@ export const qs = (s, r = document) => r.querySelector(s);
 export function tileHTML(cfg, l) {
   const item = inventoryFor(cfg, l), c30 = change(item, 30);
   return `
-  <a class="tile" href="card.html?id=${encodeURIComponent(l.id)}">
+  <a class="tile${l.quoteGroup ? ' quote-tile' : ''}" href="card.html?id=${encodeURIComponent(l.id)}">
     ${slabHTML(l, item, { back: false })}
     <div class="tile-info">
       <h3>${escapeHtml(l.title)}</h3>
       <span class="sub">${escapeHtml(l.subtitle)} · ${escapeHtml(gradeText(l))}</span>
-      <div class="tile-row"><span class="tile-price num">${fmtAUD(l.priceAUD)}</span>${spark(item, 30)}</div>
+      <div class="tile-row"><span class="tile-price num">${l.priceAUD == null ? 'Price pending' : l.quoteGroup ? `${fmtAUD(l.priceAUD)} each` : fmtAUD(l.priceAUD)}</span>${spark(item, 30)}</div>
       <div class="tile-row">
         <span class="tile-change num ${dirClass(c30)}">${c30 == null ? '' : `30d ${pctText(c30)}`}</span>
-        <span class="tags">${l.status === 'draft' ? '<span class="tag tag-lamp">Draft</span>' : ''}${l.status === 'on_hold' ? '<span class="tag">On hold</span>' : ''}${l.sample ? '<span class="tag">Sample</span>' : ''}</span>
+        <span class="tags">${l.status === 'draft' && !l.previewPhoto ? '<span class="tag tag-lamp">Draft</span>' : ''}${l.status === 'on_hold' ? '<span class="tag">On hold</span>' : ''}${l.sample ? '<span class="tag">Sample</span>' : ''}</span>
       </div>
       ${l.onlyCopy && l.status === 'available' ? `<span class="sub">${escapeHtml(cfg.copy.onlyCopy)}</span>` : ''}
     </div>

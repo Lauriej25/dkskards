@@ -206,14 +206,23 @@ export function isAdmin() {
 }
 
 // Published config.json first, then this browser's edits only if the dashboard has been opened here.
-export async function load({ admin = isAdmin() } = {}) {
+export async function load({ admin = isAdmin(), editor = false } = {}) {
   const remote = await fetch('config.json', { cache: 'no-store' })
     .then(r => (r.ok ? r.json() : {})).catch(() => ({}));
   const cfg = { ...DEFAULTS, ...remote, ...(admin ? readLocal() : {}) };
   cfg.copy = { ...DEFAULTS.copy, ...cfg.copy };
   cfg.settings = { ...DEFAULTS.settings, ...cfg.settings };
   // Drafts are being priced in the dashboard; only the owner's browser sees them.
-  if (!admin) cfg.listings = (cfg.listings || []).filter(l => l.status !== 'draft');
+  for (const row of remote?.listings || []) if (row.listedAt === "2026-12-09" && !cfg.listings.some(x => x.id === row.id)) cfg.listings.push(row);
+  if (editor) return cfg;
+  if (cfg.previewMode) {
+    cfg.exampleListings = cfg.listings.filter(l => l.sample);
+    cfg.listings = cfg.listings.filter(l => l.previewPhoto || (!l.sample && l.status !== 'draft'));
+    cfg.tickerItems = [];
+    cfg.drops = [];
+  } else if (!admin) {
+    cfg.listings = (cfg.listings || []).filter(l => l.status !== 'draft' && !l.sample);
+  }
   return cfg;
 }
 
@@ -272,7 +281,7 @@ export const kindWord = l => l?.grader === 'Raw' ? 'card' : l?.grader === 'Seale
 
 /* ---------- formatting ---------- */
 
-export const fmtAUD = n => (n || n === 0) && !isNaN(n) ? 'A$' + Math.round(Number(n)).toLocaleString('en-AU') : '—';
+export const fmtAUD = n => (n || n === 0) && !isNaN(n) ? 'A$' + Number(n).toLocaleString('en-AU', { minimumFractionDigits: Number.isInteger(Number(n)) ? 0 : 2, maximumFractionDigits: 2 }) : '—';
 
 export const pctText = p => p == null || isNaN(p) ? '—' : (p >= 0 ? '+' : '−') + Math.abs(p).toFixed(1) + '%';
 

@@ -4,6 +4,10 @@ import { forSale, inventoryFor, change, escapeHtml } from './config.js';
 import { initSlabs } from './slab.js';
 
 const cfg = await boot('shop');
+if (cfg.previewMode) {
+  document.querySelectorAll('[data-sales-filter]').forEach(el => { el.hidden = true; });
+  document.querySelectorAll('#sort option:not([value="new"])').forEach(el => { el.disabled = true; });
+}
 const rows = forSale(cfg).map(l => {
   const item = inventoryFor(cfg, l);
   return { l, era: item?.era || l.era || 'Other', lang: item?.language || l.language || 'English', c30: change(item, 30), pop: item?.pop ?? Infinity };
@@ -11,7 +15,7 @@ const rows = forSale(cfg).map(l => {
 
 const facets = { fGrader: r => r.l.grader, fGrade: r => r.l.grade, fEra: r => r.era, fLang: r => r.lang };
 for (const [id, get] of Object.entries(facets)) {
-  const vals = [...new Set(rows.map(get))].filter(Boolean).sort((a, b) => isNaN(a) ? a.localeCompare(b) : b - a);
+  const vals = [...new Set(rows.map(get))].filter(Boolean).sort((a, b) => isNaN(a) || isNaN(b) ? String(a).localeCompare(String(b)) : Number(b) - Number(a));
   qs('#' + id).innerHTML = vals.map(v => `<label class="check"><input type="checkbox" value="${escapeHtml(v)}"> ${escapeHtml(id === 'fGrade' && !isNaN(v) ? `Grade ${v}` : v)}</label>`).join('');
 }
 
@@ -42,7 +46,7 @@ function activeCount() {
 
 function render() {
   const list = filtered().sort(SORTS[qs('#sort').value]);
-  const n = list.length, word = n === 1 ? 'slab' : 'slabs';
+  const n = list.length, word = n === 1 ? 'card' : 'cards';
   qs('#count').textContent = `${n} ${word}`;
   qs('#showResults').textContent = `Show ${n} ${word}`;
   const active = activeCount();

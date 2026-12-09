@@ -1,39 +1,34 @@
 // home.js: the viewing room.
 import { boot, qs, ICONS, tileHTML, railArrows, mailto } from './app.js';
-import { featured, forSale, inventoryFor, change, heat, latest, fmtAUD, pctText, dirClass, escapeHtml, spark, gradeText } from './config.js';
-import { slabHTML, initSlabs, enableTilt, needsTiltPermission, lampSweep, scrollFlip } from './slab.js';
+import { forSale, inventoryFor, change, heat, latest, fmtAUD, pctText, dirClass, escapeHtml, spark, gradeText } from './config.js';
+import { initSlabs } from './slab.js';
 
 const cfg = await boot('home');
 const email = cfg.settings.contactEmail;
 
-/* 1. Hero */
-const hero = featured(cfg);
-if (hero) {
-  const item = inventoryFor(cfg, hero), c30 = change(item, 30);
-  qs('#heroStage').innerHTML = `
-    ${slabHTML(hero, item, { eager: true })}
-    <div class="hero-stats num">
-      <a class="price" href="card.html?id=${encodeURIComponent(hero.id)}" style="text-decoration:none">Our price<b>${fmtAUD(hero.priceAUD)}</b></a>
-      <span>30 days<b class="${dirClass(c30)}">${pctText(c30)}</b></span>
-      <span>Population<b>${item?.pop ? item.pop.toLocaleString('en-AU') : '—'}</b></span>
-    </div>
-    <button class="btn btn-text tilt-prompt" type="button" hidden>${escapeHtml(cfg.copy.tiltPrompt)}</button>`;
-  const slab = qs('#heroStage [data-slab]');
-  initSlabs(qs('#heroStage'));
-  lampSweep(slab);
-  scrollFlip(slab, qs('#hero'));
-  if (needsTiltPermission()) {
-    const prompt = qs('#heroStage .tilt-prompt');
-    prompt.hidden = false;
-    prompt.addEventListener('click', async () => { if (await enableTilt(slab)) prompt.hidden = true; });
-  } else enableTilt(slab);
-} else {
-  qs('#heroStage').innerHTML = `<p class="muted">New slabs are being photographed. <a href="#hunt">Start a Card Hunt</a> in the meantime.</p>`;
-}
-
 /* 2. On the table */
 const rail = qs('#rail');
-const onTable = forSale(cfg).sort((a, b) => (b.listedAt || '').localeCompare(a.listedAt || ''));
+const catalogue = forSale(cfg);
+for (const [group, section, grid] of [
+  ['anniversary', '#anniversary-singles', '#anniversaryCards'],
+  ['ascended', '#ascended-heroes', '#ascendedProducts']
+]) {
+  const entries = catalogue.filter(l => l.quoteGroup === group && l.status !== 'sold');
+  if (!entries.length) continue;
+  qs(section).hidden = false;
+  qs(grid).innerHTML = entries.map(l => tileHTML(cfg, l)).join('');
+  initSlabs(qs(grid));
+  if (group === 'anniversary' && entries.every(l => Number.isFinite(l.priceAUD)) && Number.isFinite(cfg.anniversaryQuotedShippingAUD)) {
+    const postage = cfg.anniversaryQuotedShippingAUD;
+    const subtotal = entries.reduce((sum, l) => sum + l.priceAUD, 0);
+    qs('#anniversaryShipping').textContent = `One of each: ${fmtAUD(subtotal)} for ${entries.length} ${entries.length === 1 ? 'single' : 'singles'}, plus about A$${postage.toFixed(2)} postage (about A$${(subtotal + postage).toFixed(2)} total).`;
+  }
+}
+if (qs('#anniversary-singles').hidden) {
+  qs('a[href="#anniversary-singles"]').href = '#counter';
+  qs('a[href="#counter"]').textContent = 'Browse the cards';
+}
+const onTable = catalogue.filter(l => !l.quoteGroup).sort((a, b) => (b.listedAt || '').localeCompare(a.listedAt || ''));
 rail.innerHTML = onTable.length ? onTable.map(l => tileHTML(cfg, l)).join('')
   : `<p class="muted">Nothing on the table right now. <a href="#hunt">Ask us to hunt one down.</a></p>`;
 initSlabs(rail);
@@ -62,7 +57,7 @@ function downloadIcs(d) {
 }
 
 /* 3. Grade ladder */
-const ladderCards = (cfg.listings || []).filter(l => l.ladder?.length >= 2).slice(0, 3);
+const ladderCards = (cfg.previewMode ? cfg.listings.concat(cfg.exampleListings || []) : cfg.listings || []).filter(l => l.ladder?.length >= 2).slice(0, 3);
 const pick = qs('#ladderPick');
 pick.innerHTML = ladderCards.map((l, i) =>
   `<button class="chip" type="button" aria-pressed="${i === 0}" data-i="${i}">${escapeHtml(l.title)}</button>`).join('');
@@ -71,7 +66,7 @@ function renderLadder(l) {
   qs('#ladder').innerHTML = l.ladder.map(([g, p], i) => {
     const mult = i ? `<em>×${(p / l.ladder[i - 1][1]).toFixed(1)}</em>` : '';
     const own = g === gradeText(l);
-    return `<li${own ? ' aria-current="true"' : ''} style="height:${Math.round(72 + 96 * Math.sqrt(p / max))}px"><span>${escapeHtml(g)}${own ? ' · ours' : ''}</span><b>${fmtAUD(p)}</b>${mult}</li>`;
+    return `<li${own ? ' aria-current="true"' : ''} style="height:${Math.round(72 + 96 * Math.sqrt(p / max))}px"><span>${escapeHtml(g)}${own && !cfg.previewMode ? ' · ours' : ''}</span><b>${fmtAUD(p)}</b>${mult}</li>`;
   }).join('');
 }
 if (ladderCards.length) {
@@ -115,17 +110,28 @@ brief.addEventListener('submit', e => {
     return;
   }
   const budget = f.budget.replace(/[^\d.]/g, '');
+  out.hidden = false;
+  if (!(Number(budget) > 0)) {
+    out.textContent = 'Enter a budget above A$0.';
+    brief.budget.focus();
+    return;
+  }
+  if (!email) {
+    out.textContent = 'Your brief is ready. Card Hunt enquiries will open when the site launches.';
+    return;
+  }
   location.href = mailto(email, `Card Hunt brief: ${f.target}`,
     `I have A$${Number(budget).toLocaleString('en-AU')} to spend on ${f.target}.\nI want it ${f.form} and plan to hold it for ${f.hold}.\nReach me at ${f.email}.\n`);
   out.hidden = false;
   out.style.borderColor = '';
-  out.textContent = `${cfg.copy.huntConfirm} Your email app should have opened with the brief ready to send.`;
+  out.textContent = `Your email app should have opened with the brief ready to send.`;
 });
 
 qs('#reportCardBody').innerHTML = (cfg.reportCards || []).map(r =>
   `<tr><td>${escapeHtml(r.card)}</td><td>${escapeHtml(r.grade)}</td><td class="n">${fmtAUD(r.median)}</td><td><span class="tag tag-lamp">${escapeHtml(r.call)}</span></td><td class="muted">${escapeHtml(r.note)}</td></tr>`).join('');
 
 qs('#auditPrice').textContent = `A$${auditPrice}`;
+qs('#auditLink').hidden = !email;
 qs('#auditLink').href = mailto(email, 'Portfolio audit', 'Hi, I’d like a portfolio audit. My collection list is attached.\n');
 
 const calc = qs('#calcValue');
@@ -154,7 +160,7 @@ function renderTiers() {
       <p class="tier-price num">${priceLine(t)}</p>
       <p class="muted small">${escapeHtml(t.blurb || '')}</p>
       <ul>${perks.map(p => `<li>${p}</li>`).join('')}</ul>
-      <a class="btn ${t.highlight ? 'btn-lamp' : 'btn-line'}" href="${escapeHtml(href)}"${t.link ? ' rel="noopener"' : ''}>${t.priceMonthly ? `Join ${escapeHtml(t.name)}` : 'Get the free email'}</a>
+      ${t.link || email ? `<a class="btn ${t.highlight ? 'btn-lamp' : 'btn-line'}" href="${escapeHtml(href)}"${t.link ? ' rel="noopener"' : ''}>${t.priceMonthly ? `Join ${escapeHtml(t.name)}` : 'Get the free email'}</a>` : '<p class="muted small">Membership preview</p>'}
     </article>`;
   }).join('');
 }
@@ -191,7 +197,7 @@ qs('#verifyForm').addEventListener('submit', e => {
     out.innerHTML = `<p class="down">${escapeHtml(cfg.copy.certError)}</p>`;
     return;
   }
-  const ours = (cfg.listings || []).find(l => l.cert === n && l.grader === grader);
+  const ours = (cfg.listings || []).find(l => !l.previewPhoto && l.cert === n && l.grader === grader);
   out.innerHTML = `
     ${ours ? `<p class="panel" style="padding:16px;margin-bottom:12px"><span class="verified">${ICONS.check.replace('<svg', '<svg width="18" height="18"')} In our stock:</span> <a href="card.html?id=${encodeURIComponent(ours.id)}">${escapeHtml(ours.title)}, ${escapeHtml(ours.grader)} ${escapeHtml(ours.grade)}</a> (${ours.status === 'sold' ? 'sold' : fmtAUD(ours.priceAUD)})</p>` : ''}
     <p><a class="btn btn-line" href="${LOOKUP[grader](n)}" target="_blank" rel="noopener">Open ${grader}’s record for ${escapeHtml(n)} ↗</a></p>

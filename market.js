@@ -8,7 +8,9 @@ const inv = cfg.inventory || [];
 let days = 30, view = 'hot';
 
 const newest = inv.flatMap(i => i.history?.length ? [i.history.at(-1).t] : []).sort().at(-1);
-if (newest) {
+if (cfg.previewMode) {
+  qs('#updated').textContent = 'Example market data · ' + (newest ? fmtDate(newest) : 'Preview');
+} else if (newest) {
   const ago = Math.round((Date.now() - Date.parse(newest)) / 864e5);
   qs('#updated').innerHTML = `${inv.length} Pokémon slabs we track · updated ${ago <= 0 ? 'today' : ago === 1 ? 'yesterday' : `${ago} days ago`} <span class="live-dot" style="display:inline-block;margin:0 0 1px 6px" aria-hidden="true"></span>`;
 }

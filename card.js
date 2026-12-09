@@ -29,7 +29,7 @@ function render() {
   <div class="lot">
     <div class="gallery">
       <div id="stage">${slabHTML(l, item, { back: 'photo', eager: true })}</div>
-      <div class="edge-view panel" id="edgeView" hidden>${l.images?.edge ? `<img src="${escapeHtml(l.images.edge)}" alt="Edge of the ${kind}">` : `<p>No edge photo for this ${kind} yet. Ask us and we’ll send one.</p>`}</div>
+      <div class="edge-view panel" id="edgeView" hidden>${l.images?.edge ? `<img src="${escapeHtml(l.images.edge)}" alt="Edge of the ${kind}">` : `<p>No edge photo for this ${kind} yet. </p>`}</div>
       <div class="chips gallery-tabs" role="group" aria-label="View">
         <button class="chip" type="button" aria-pressed="true" data-view="front">Front</button>
         <button class="chip" type="button" aria-pressed="false" data-view="back">Back</button>
@@ -41,17 +41,19 @@ function render() {
     <div class="lot-info">
       <div>
         ${l.sample ? '<span class="tag" style="margin-bottom:12px">Sample listing</span>' : ''}
-        ${l.status === 'draft' ? '<span class="tag tag-lamp" style="margin-bottom:12px">Draft: only you can see this</span>' : ''}
+        ${l.previewPhoto ? '<span class="tag tag-lamp" style="margin-bottom:12px">Catalogue preview</span>' : l.status === 'draft' ? '<span class="tag tag-lamp" style="margin-bottom:12px">Draft: only you can see this</span>' : ''}
         <h1>${escapeHtml(l.title)}</h1>
         <p class="lot-sub">${escapeHtml(l.subtitle)} · ${escapeHtml(gt)}</p>
       </div>
+      ${l.quoteGroup ? '<p class="muted small">Reference image</p>' : ''}
       ${isGraded(l) ? `<p class="cert-line num">
         <span>Cert ${escapeHtml(l.cert || '—')}</span>
         ${l.certVerified ? `<span class="verified">${ICONS.check.replace('<svg', '<svg width="16" height="16"')} Checked by us</span>` : ''}
         ${certUrl ? `<a href="${certUrl}" target="_blank" rel="noopener">See it on ${escapeHtml(l.grader)} ↗</a>` : ''}
       </p>` : ''}
       <div>
-        <p class="lot-price num">${sold ? 'Sold' : fmtAUD(l.priceAUD)}</p>
+        ${l.quoteGroup ? '<p class="muted small">Postage extra</p>' : ''}
+        <p class="lot-price num">${sold ? 'Sold' : l.priceAUD == null ? 'Price pending' : l.quoteGroup ? `${fmtAUD(l.priceAUD)} each` : fmtAUD(l.priceAUD)}</p>
         ${med ? `<p class="muted num" style="margin-top:8px">Market median ${fmtAUD(med)}</p>` : ''}
       </div>
       <dl class="facts num">
@@ -59,12 +61,12 @@ function render() {
         ${isGraded(l) ? `<div class="panel"><dt>Population</dt><dd>${item?.pop ? item.pop.toLocaleString('en-AU') : '—'}</dd></div>
         <div class="panel"><dt>Graded higher</dt><dd>${item ? (item.popHigher ?? 0).toLocaleString('en-AU') : '—'}</dd></div>` : ''}
       </dl>
-      <div class="lot-actions">
+      ${cfg.previewMode ? '<p class="muted">Availability will be confirmed before orders open.</p>' : `<div class="lot-actions">
         ${sold ? `<a class="btn btn-lamp" href="index.html#hunt">Ask us to find another</a>`
                : `<button class="btn btn-lamp" type="button" data-buy="buy"${l.status === 'on_hold' ? ' disabled style="opacity:.6"' : ''}>${l.status === 'on_hold' ? 'On hold' : `Buy this ${kindWord(l)}`}</button>`}
         <button class="btn btn-text" type="button" data-buy="question">Ask a question</button>
       </div>
-      <p class="muted small">${escapeHtml(cfg.copy.buyNote)} Prices include GST where applicable.${l.onlyCopy && !sold ? ` ${escapeHtml(cfg.copy.onlyCopy)}.` : ''}</p>
+      <p class="muted small">${escapeHtml(cfg.copy.buyNote)} Prices include GST where applicable.${l.onlyCopy && !sold ? ` ${escapeHtml(cfg.copy.onlyCopy)}.` : ''}</p>`}
     </div>
   </div>
 
@@ -104,12 +106,13 @@ function render() {
     <div class="rail" id="similar" tabindex="0" aria-label="Similar slabs"></div>
   </section>
 
-  <div class="buybar" role="region" aria-label="Buy">
-    <div class="num"><b>${sold ? 'Sold' : fmtAUD(l.priceAUD)}</b><small>All-in, insured shipping</small></div>
+  ${cfg.previewMode ? '' : `<div class="buybar" role="region" aria-label="Buy">
+    <div class="num"><b>${sold ? 'Sold' : l.priceAUD == null ? 'Price pending' : l.quoteGroup ? `${fmtAUD(l.priceAUD)} each` : fmtAUD(l.priceAUD)}</b><small>All-in, insured shipping</small></div>
     ${sold ? '<a class="btn btn-lamp" href="index.html#hunt">Find another</a>'
            : `<button class="btn btn-lamp" type="button" data-buy="buy"${l.status === 'on_hold' ? ' disabled style="opacity:.6"' : ''}>${l.status === 'on_hold' ? 'On hold' : `Buy this ${kindWord(l)}`}</button>`}
   </div>
 
+  `}
   <dialog class="sheet" id="buySheet" aria-labelledby="buyTitle"></dialog>
   <dialog class="viewer" id="viewer" aria-label="Zoomed photo">
     <button class="icon-btn" type="button" data-close aria-label="Close">${ICONS.close}</button>
@@ -117,7 +120,8 @@ function render() {
   </dialog>`;
 
   initGallery();
-  initBuy(item);
+  if (cfg.previewMode) document.body.classList.remove('is-lot');
+  else initBuy(item);
   if (item?.comps?.length) initSales(item);
   renderSimilar(item);
 }

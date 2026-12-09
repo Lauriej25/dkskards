@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Shop slabs · DKsKards</title>
+<title>Card catalogue · DKsKards</title>
 <meta name="description" content="Every graded Pokémon slab we have, with all-in AUD prices, recent sales and population.">
 <script>try{var t=localStorage.getItem('dksKardsTheme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,8 +20,8 @@
 <main id="main" class="wrap" style="padding-top:var(--s-6)">
   <div class="section-head">
     <div>
-      <h1>The slabs</h1>
-      <p>All-in AUD prices with insured shipping in Australia. Each one comes with its sales and our notes.</p>
+      <h1>The card catalogue</h1>
+      <p>Browse graded cards and vintage singles. Open any card for a closer look.</p>
     </div>
   </div>
   <div class="panel drop-note" id="dropNote" hidden></div>
@@ -36,16 +36,16 @@
       <fieldset><legend>Grade</legend><div id="fGrade"></div></fieldset>
       <fieldset><legend>Era</legend><div id="fEra"></div></fieldset>
       <fieldset><legend>Language</legend><div id="fLang"></div></fieldset>
-      <fieldset>
+      <fieldset data-sales-filter>
         <legend>Price (A$)</legend>
         <div class="price-range">
           <label class="field"><span>Min</span><input class="input num" id="fMin" inputmode="numeric" placeholder="0"></label>
           <label class="field"><span>Max</span><input class="input num" id="fMax" inputmode="numeric" placeholder="Any"></label>
         </div>
       </fieldset>
-      <fieldset><legend>Movement</legend><label class="check"><input type="checkbox" id="fRising"> Rising in 30 days</label></fieldset>
+      <fieldset data-sales-filter><legend>Movement</legend><label class="check"><input type="checkbox" id="fRising"> Rising in 30 days</label></fieldset>
       <button class="btn btn-text" type="button" id="clearFilters" style="justify-self:start">Clear filters</button>
-      <div class="filters-sheet-foot"><button class="btn btn-lamp" type="button" id="showResults">Show slabs</button></div>
+      <div class="filters-sheet-foot"><button class="btn btn-lamp" type="button" id="showResults">Show cards</button></div>
     </aside>
 
     <section aria-label="Results">

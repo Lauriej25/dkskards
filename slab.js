@@ -32,7 +32,7 @@ export function slabHTML(l, item, { back = 'data', eager = false } = {}) {
         <div><dt>Cert</dt><dd>${escapeHtml(l.cert || '—')}</dd></div>
         <div><dt>Population</dt><dd>${item?.pop ? item.pop.toLocaleString('en-AU') : '—'}</dd></div>
         <div><dt>Graded higher</dt><dd>${item ? (item.popHigher ?? 0).toLocaleString('en-AU') : '—'}</dd></div>` : ''}
-        <div><dt>Market median</dt><dd>${fmtAUD(latest(item))}</dd></div>
+        <div><dt>Market median</dt><dd>${item ? fmtAUD(latest(item)) : '—'}</dd></div>
       </dl>
       ${sales.length ? `<ul class="back-sales num">${sales.map(s => `<li><span>${fmtDate(s.date, { day: 'numeric', month: 'short' })} · ${escapeHtml(s.venue)}</span><b>${fmtAUD(s.aud)}</b></li>`).join('')}</ul>` : ''}`}
     </div>`;

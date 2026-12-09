@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DKsKards · Graded Pokémon slabs in AUD</title>
-<meta name="description" content="Graded Pokémon slabs, each listed with recent sales, population and our condition notes. Card Hunts and memberships for Australian collectors.">
+<title>DKsKards · Pokémon TCG 30th Celebration</title>
+<meta name="description" content="Explore the Pokémon TCG 30th Celebration spotlight and browse photographed graded cards and vintage singles at DKsKards.">
 <script>try{var t=localStorage.getItem('dksKardsTheme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,23 +18,45 @@
 <div data-chrome="top"></div>
 
 <main id="main">
-  <!-- 1. Hero: the viewing room -->
-  <section class="hero" id="hero" aria-labelledby="heroH1">
+  <section class="hero anniversary" id="hero" aria-labelledby="heroH1">
     <div class="wrap">
       <div>
-        <h1 id="heroH1" data-copy="heroHeadline">Researched before it's listed.</h1>
-        <p class="hero-sub" id="heroSub" data-copy="heroSub">Every slab here comes with the recent sales, the population and our notes from under the loupe.</p>
+        <p class="spotlight-label">Pokémon TCG · Set spotlight</p>
+        <h1 id="heroH1">30th<br>Celebration</h1>
+        <p class="hero-sub">Thirty years of Pokémon cards. Explore the anniversary release, then take a closer look at the graded cards and vintage singles at the DKsKards counter.</p>
         <div class="hero-ctas">
-          <a class="btn btn-lamp" id="heroCta" href="shop.html" data-copy="heroCta">Browse the slabs</a>
-          <a class="btn btn-text" href="#hunt" data-copy="heroCta2">Start a Card Hunt</a>
+          <a class="btn btn-lamp" href="#anniversary-singles">Browse anniversary singles</a>
+          <a class="btn btn-line" href="https://www.pokemon.com/uk/news/pokemon-tcg-30th-celebration-product-showcase" target="_blank" rel="noopener noreferrer">Explore the set</a>
         </div>
       </div>
-      <div class="hero-stage" id="heroStage"></div>
+      <figure class="anniversary-photo">
+        <img src="img/anniversary-etb.webp" width="1000" height="745" alt="Gold and white Pokémon TCG 30th Celebration Elite Trainer Box with Pikachu artwork" fetchpriority="high">
+        <figcaption>30th Celebration Elite Trainer Box · Product image</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="anniversary-singles" aria-labelledby="anniversarySinglesTitle" hidden>
+    <div class="wrap">
+      <div class="section-head"><div>
+        <h2 id="anniversarySinglesTitle">30th Celebration singles</h2>
+        <p id="anniversaryShipping"></p>
+      </div></div>
+      <div class="grid" id="anniversaryCards"></div>
+    </div>
+  </section>
+  <section class="section" id="ascended-heroes" aria-labelledby="ascendedTitle" hidden>
+    <div class="wrap">
+      <div class="section-head"><div>
+        <h2 id="ascendedTitle">Ascended Heroes</h2>
+        <p>Prices in AUD. Postage to be confirmed.</p>
+      </div></div>
+      <div class="grid" id="ascendedProducts"></div>
     </div>
   </section>
 
   <!-- 2. On the table -->
-  <section class="section" aria-labelledby="railTitle" style="padding-top:var(--s-6)">
+  <section class="section" id="counter" aria-labelledby="railTitle" style="padding-top:var(--s-6)">
     <div class="wrap">
       <div class="section-head">
         <div>
@@ -42,14 +64,33 @@
           <p id="dropNote" hidden></p>
         </div>
         <div style="display:flex;gap:12px;align-items:center">
-          <a class="btn btn-text" href="shop.html">See all slabs</a>
+          <a class="btn btn-text" href="shop.html">Open the catalogue</a>
           <div class="rail-arrows">
             <button class="icon-btn" type="button" id="railPrev" aria-label="Previous slabs"></button>
             <button class="icon-btn" type="button" id="railNext" aria-label="Next slabs"></button>
           </div>
         </div>
       </div>
-      <div class="rail" id="rail" tabindex="0" aria-label="Slabs for sale"></div>
+      <div class="rail" id="rail" tabindex="0" aria-label="Cards at the counter"></div>
+    </div>
+  </section>
+
+  <section class="section" id="master-ball" aria-labelledby="masterTitle">
+    <div class="wrap starter-feature panel">
+      <figure>
+        <img src="img/master-ball-starters.webp" alt="Promotional artwork of the Bulbasaur, Charmander and Squirtle slabs" loading="lazy" decoding="async">
+        <figcaption>Promotional artwork</figcaption>
+      </figure>
+      <div>
+        <p class="spotlight-label">Japanese Pokémon 151</p>
+        <h2 id="masterTitle">The Master Ball starters</h2>
+        <p class="muted">Bulbasaur, Charmander and Squirtle in Master Ball Reverse Holo, each graded PSA 10.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-line" href="card.html?id=lst_bulbasaur_mb10">Bulbasaur</a>
+          <a class="btn btn-line" href="card.html?id=lst_charmander_mb10">Charmander</a>
+          <a class="btn btn-line" href="card.html?id=lst_squirtle_mb10">Squirtle</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -57,7 +98,7 @@
   <section class="section" aria-labelledby="ladderTitle">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="ladderTitle" data-copy="ladderTitle">What a grade is worth</h2>
+        <h2 id="ladderTitle" data-copy="ladderTitle">Example prices by grade</h2>
         <div class="chips" id="ladderPick" role="group" aria-label="Example card"></div>
       </div>
       <ol class="ladder num" id="ladder" aria-label="Prices by grade"></ol>
@@ -71,7 +112,7 @@
       <div class="section-head">
         <div>
           <h2 id="movingTitle" data-copy="marketTitle">What's moving</h2>
-          <p>30-day change in the market median for the slabs we track.</p>
+          <p>30-day price movement in the example market data.</p>
         </div>
         <a class="btn btn-line" href="market.html">Open the Market board</a>
       </div>
@@ -142,7 +183,7 @@
       <div class="section-head">
         <div>
           <h2 id="memberTitle" data-copy="membershipTitle">Stay a step ahead of the AU market</h2>
-          <p>Cancel any time from your account.</p>
+          <p>Proposed membership tiers.</p>
         </div>
         <div class="billing" role="group" aria-label="Billing period">
           <button type="button" aria-pressed="true" data-billing="monthly">Monthly</button>
@@ -155,7 +196,7 @@
         <summary class="btn btn-text" style="display:inline-flex;cursor:pointer">Compare all</summary>
         <div class="compare-wrap"><table class="compare" id="compare"></table></div>
       </details>
-      <p class="muted small" style="margin-top:var(--s-4)">General information only. Not financial advice. Cancel any time from your account.</p>
+      <p class="muted small" style="margin-top:var(--s-4)">General information only. Not financial advice. Proposed membership tiers.</p>
     </div>
   </section>
 

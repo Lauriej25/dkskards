@@ -456,3 +456,22 @@ dialog.viewer .icon-btn{position:fixed;top:calc(12px + env(safe-area-inset-top))
   *{animation:none!important;transition:none!important}
   .live ul{animation:none;overflow-x:auto}
 }
+
+/* Anniversary spotlight */
+.site-preview{margin:0;padding:.6rem 1rem;text-align:center;background:var(--case);border-bottom:1px solid var(--edge);color:var(--steel);font-size:.875rem}
+.spotlight-label{color:var(--lamp-ink);font-size:.875rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:1rem}
+.anniversary-photo{margin:0;padding:clamp(.75rem,2vw,1.5rem);border:1px solid var(--edge);background:var(--case);border-radius:1rem}
+.anniversary-photo img,.starter-feature img{display:block;width:100%;height:auto;border-radius:.5rem}
+.anniversary-photo figcaption,.starter-feature figcaption{color:var(--steel);font-size:.875rem;margin-top:.65rem}
+.starter-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(1.25rem,4vw,4rem);padding:clamp(1rem,3vw,2.5rem)}
+.starter-feature figure{margin:0}
+.starter-feature h2{margin-bottom:.75rem}
+#counter{scroll-margin-top:5rem}
+@media(max-width:720px){.starter-feature{grid-template-columns:1fr}.anniversary .wrap{gap:1.5rem}}
+
+/* Preserve the full wrapper and both crimps on the detail page. */
+.gallery .slab.has-photo .slab-front img,
+.gallery .slab-back img{object-fit:contain}
+
+.quote-tile .slab.has-photo .slab-front img{object-fit:contain}
+#anniversary-singles{scroll-margin-top:5rem}
