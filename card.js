@@ -41,7 +41,7 @@ function render() {
     <div class="lot-info">
       <div>
         ${l.sample ? '<span class="tag" style="margin-bottom:12px">Sample listing</span>' : ''}
-        ${l.previewPhoto ? '<span class="tag tag-lamp" style="margin-bottom:12px">Catalogue preview</span>' : l.status === 'draft' ? '<span class="tag tag-lamp" style="margin-bottom:12px">Draft: only you can see this</span>' : ''}
+        ${l.previewPhoto ? '<span class="tag" style="margin-bottom:12px">Catalogue preview</span>' : l.status === 'draft' ? '<span class="tag tag-lamp" style="margin-bottom:12px">Draft: only you can see this</span>' : ''}
         <h1>${escapeHtml(l.title)}</h1>
         <p class="lot-sub">${escapeHtml(l.subtitle)} · ${escapeHtml(gt)}</p>
       </div>

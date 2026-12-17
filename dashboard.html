@@ -15,15 +15,15 @@
   .dash{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
   .side{border-right:1px solid var(--edge);padding:var(--s-5) var(--s-4);display:grid;align-content:start;gap:var(--s-5);position:sticky;top:0;height:100vh;overflow:auto}
   .side nav{display:grid;gap:2px}
-  .side nav button{text-align:left;min-height:42px;padding:0 12px;border-radius:var(--r-ctl);border:0;background:none;color:var(--steel);cursor:pointer;font-weight:550}
+  .side nav button{text-align:left;min-height:40px;padding:0 12px;border-radius:var(--r-ctl);border:0;background:none;color:var(--steel);cursor:pointer;font-weight:550}
   .side nav button[aria-current]{background:var(--case);color:var(--acrylic)}
   .main{padding:var(--s-6) var(--gutter) var(--s-8);max-width:1100px}
   .main h1{font-size:var(--t-h2);margin-bottom:var(--s-2)}
   .main>p{color:var(--steel);margin-bottom:var(--s-5);max-width:70ch}
   .split{display:grid;grid-template-columns:280px 1fr;gap:var(--s-5);align-items:start}
   .items{display:grid;gap:4px}
-  .items button{display:grid;text-align:left;gap:2px;padding:10px 12px;border-radius:var(--r-ctl);border:1px solid var(--edge);background:var(--case);cursor:pointer}
-  .items button[aria-current]{border-color:var(--lamp)}
+  .items button:not(.btn){display:grid;text-align:left;gap:2px;padding:10px 12px;border-radius:var(--r-ctl);border:1px solid var(--edge);background:var(--case);cursor:pointer}
+  .items button:not(.btn)[aria-current]{border-color:var(--lamp)}
   .items small{color:var(--steel)}
   .form{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-4);padding:var(--s-5)}
   .form .full{grid-column:1/-1}
@@ -32,7 +32,7 @@
   .rows{display:grid;gap:var(--s-2)}
   .row{display:grid;gap:var(--s-2);align-items:end}
   .hint{font-size:var(--t-small);color:var(--steel)}
-  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--acrylic);color:var(--room);padding:10px 18px;border-radius:999px;font-weight:600;z-index:90;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--acrylic);color:var(--room);padding:8px 16px;border-radius:999px;font-weight:600;z-index:90;opacity:0;transition:opacity .2s;pointer-events:none}
   .toast.on{opacity:1}
   .swatch{display:flex;gap:var(--s-4);align-items:center;flex-wrap:wrap}
   .swatch input[type=color]{width:64px;height:48px;border:1px solid var(--edge);border-radius:var(--r-ctl);background:none;cursor:pointer}

@@ -128,7 +128,7 @@ brief.addEventListener('submit', e => {
 });
 
 qs('#reportCardBody').innerHTML = (cfg.reportCards || []).map(r =>
-  `<tr><td>${escapeHtml(r.card)}</td><td>${escapeHtml(r.grade)}</td><td class="n">${fmtAUD(r.median)}</td><td><span class="tag tag-lamp">${escapeHtml(r.call)}</span></td><td class="muted">${escapeHtml(r.note)}</td></tr>`).join('');
+  `<tr><td>${escapeHtml(r.card)}</td><td>${escapeHtml(r.grade)}</td><td class="n">${fmtAUD(r.median)}</td><td><span class="tag">${escapeHtml(r.call)}</span></td><td class="muted">${escapeHtml(r.note)}</td></tr>`).join('');
 
 qs('#auditPrice').textContent = `A$${auditPrice}`;
 qs('#auditLink').hidden = !email;
