@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "astryx": {
+      "commit": "8ea987d73a3b100ac9edfb71a0db2938586def59",
+      "computedHash": "096f42bb607d132703a5bb9521f6897aecf85b91a3f6d7e38791f7614e9a2a19",
+      "skillPath": "skills/web/astryx/SKILL.md",
+      "source": "Firzus/agent-skills",
+      "sourceType": "github"
+    },
+    "hairline-create": {
+      "commit": "034f4bf9902c6adcf3cf39d82f85e6010cb4e094",
+      "computedHash": "e594dafa7ac7f2c02939ba7863b46ee4789375931bc53267dec8b2b029cea3a4",
+      "skillPath": "skills/hairline-create/SKILL.md",
+      "source": "lucasmarkes/hairline",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

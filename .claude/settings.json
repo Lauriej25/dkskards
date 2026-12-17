@@ -1,0 +1,15 @@
+{
+  "extraKnownMarketplaces": {
+    "hallmark": {
+      "source": { "source": "github", "repo": "Nutlope/hallmark" }
+    },
+    "heydamir": {
+      "source": { "source": "github", "repo": "heydamir/unslop" }
+    }
+  },
+  "enabledPlugins": {
+    "hallmark@hallmark": true,
+    "unslop@heydamir": true
+  },
+  "enabledMcpjsonServers": ["21st"]
+}
