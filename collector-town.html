@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Collector Town · DKsKards</title>
+<meta name="description" content="Explore DKsKards in a miniature pixel-art town. Visit the card shop, market hall, card hunt lodge and collector club.">
+<script>try{var t=localStorage.getItem('dksKardsTheme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&text=DKsard%20&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="town.css">
+<script type="module" src="town.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div data-chrome="top"></div>
+<main id="main" class="town-page">
+  <div class="wrap">
+    <div class="town-intro">
+      <div>
+        <p class="spotlight-label"><a href="index.html">Viewing Room</a> / Collector Town</p>
+        <h1>Collector Town</h1>
+        <p class="town-description">A little world for card collectors. Wander through town, step inside the shops, and discover the cards and services in the Viewing Room.</p>
+      </div>
+      <a class="btn btn-line" href="shop.html">Browse the catalogue</a>
+    </div>
+
+    <div class="town-layout">
+      <section class="town-console panel" aria-label="Explore Collector Town">
+        <div class="town-screen-head">
+          <div class="town-screen-name"><span class="town-led" aria-hidden="true"></span><span id="location">Town square</span></div>
+          <button class="btn btn-sm btn-line" type="button" id="leave-room" hidden>Back to town</button>
+        </div>
+        <div class="town-screen">
+          <canvas id="town" width="1200" height="800" tabindex="0" aria-label="Collector Town. Tap or click to walk, or use arrow keys or WASD. Visit a building by tapping it or walking to its door. Press E to interact and Escape to leave a room.">
+            The interactive town requires canvas support. Use the destination links beside the map to explore instead.
+          </canvas>
+        </div>
+        <div class="town-controlbar">
+          <div class="town-control-copy">
+            <p id="status" role="status">Tap the ground to walk, or tap a building to visit.</p>
+            <p class="town-key-hint small muted"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys · <kbd>E</kbd> interact</p>
+          </div>
+          <div class="town-pad" aria-label="Movement controls">
+            <button class="town-key" type="button" data-move="up" aria-label="Move up">↑</button>
+            <button class="town-key" type="button" data-move="left" aria-label="Move left">←</button>
+            <button class="town-key" type="button" data-move="down" aria-label="Move down">↓</button>
+            <button class="town-key" type="button" data-move="right" aria-label="Move right">→</button>
+          </div>
+          <button id="interact" class="town-action" type="button" disabled aria-label="Interact" title="Interact (E)">Interact</button>
+        </div>
+      </section>
+
+      <aside class="town-guide panel" aria-labelledby="map-title">
+        <div>
+          <h2 id="map-title">Town square</h2>
+          <p id="town-room-description" class="muted small">Choose a building to head straight inside, or explore at your own pace.</p>
+          <div class="town-destinations" aria-label="Visit a building">
+            <button type="button" data-room="buy"><span class="town-building-icon" aria-hidden="true" style="--roof:#6d8395;--wall:#d8c6a0">▤</span><span><strong>Card Shop</strong><small>Cards &amp; sealed products</small></span><span class="town-chevron" aria-hidden="true">›</span></button>
+            <button type="button" data-room="sell"><span class="town-building-icon" aria-hidden="true" style="--roof:#a17b5d;--wall:#dac7a5">▥</span><span><strong>Market Hall</strong><small>Prices &amp; graded cards</small></span><span class="town-chevron" aria-hidden="true">›</span></button>
+            <button type="button" data-room="trade"><span class="town-building-icon" aria-hidden="true" style="--roof:#6e8b74;--wall:#d8c6a0">⌕</span><span><strong>Card Hunt Lodge</strong><small>Find your next card</small></span><span class="town-chevron" aria-hidden="true">›</span></button>
+            <button type="button" data-room="enquire"><span class="town-building-icon" aria-hidden="true" style="--roof:#8b819c;--wall:#d8c6a0">◇</span><span><strong>Collector Club</strong><small>Membership &amp; services</small></span><span class="town-chevron" aria-hidden="true">›</span></button>
+          </div>
+          <div id="room-shortcuts" class="town-shortcuts" hidden aria-label="Room displays"></div>
+        </div>
+        <a class="btn btn-text town-back" href="index.html">Return to the Viewing Room</a>
+      </aside>
+    </div>
+    <p class="town-note small muted">Collector Town is another way to explore DKsKards. Listings and services open in the regular Viewing Room, where stock and orders remain subject to the site's current status.</p>
+    <noscript><p>Enable JavaScript to walk around. You can still <a href="shop.html">browse the catalogue</a>, <a href="market.html">view the Market board</a> or <a href="index.html#hunt">request a Card Hunt</a>.</p></noscript>
+  </div>
+</main>
+<dialog id="room" class="town-dialog" aria-labelledby="room-title">
+  <div class="town-dialog-head">
+    <div><p id="room-label" class="spotlight-label"></p><h2 id="room-title"></h2></div>
+    <button type="button" id="close" class="icon-btn" aria-label="Close display">×</button>
+  </div>
+  <div id="room-content" class="town-dialog-body"></div>
+</dialog>
+<div data-chrome="foot"></div>
+</body>
+</html>

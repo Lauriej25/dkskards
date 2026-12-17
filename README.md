@@ -16,6 +16,7 @@ Then open http://localhost:8080 (site) and http://localhost:8080/dashboard.html 
 | File | What it is |
 |---|---|
 | `index.html` + `home.js` | Home: hero slab, On the table, grade ladder, What's moving, Card Hunt, membership, cert check |
+| `collector-town.html` + `town.js` + `town.css` | Optional walkable pixel-art town; rooms link to the current catalogue and collector services |
 | `shop.html` + `shop.js` | All slabs, filters (bottom sheet on mobile), sorting |
 | `card.html` + `card.js` | The lot: gallery + loupe, price block, sales scatter, ladder, notes, provenance, buy sheet |
 | `market.html` + `market.js` | Market board, heat map, recently sold |

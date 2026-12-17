@@ -6,6 +6,7 @@ const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 export const ICONS = {
   shop: svg('<rect x="5" y="3" width="14" height="18" rx="2.5"/><rect x="7.5" y="5.5" width="9" height="3" rx="1"/><rect x="7.5" y="10.5" width="9" height="8" rx="1"/>'),
   market: svg('<path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/>'),
+  town: svg('<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6M5 10h14"/>'),
   hunt: svg('<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/><path d="M11 8v6M8 11h6"/>'),
   members: svg('<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>'),
   search: svg('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/>'),
@@ -17,8 +18,9 @@ export const ICONS = {
 };
 
 const NAV = [
-  ['shop', 'Catalogue', 'shop.html'],
+  ['shop', 'Catalogue', 'shop.html', 'Cards'],
   ['market', 'Market', 'market.html'],
+  ['town', 'Collector Town', 'collector-town.html', 'Town'],
   ['hunt', 'Card Hunt', 'index.html#hunt', 'Hunt'],
   ['members', 'Membership', 'index.html#membership', 'Members']
 ];
@@ -158,7 +160,7 @@ function renderFoot(cfg) {
           ${email ? `<p class="small" style="margin-top:8px"><a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></p>` : ''}
         </div>
         <nav aria-label="Footer">
-          <a href="shop.html">Catalogue</a><a href="market.html">Market</a><a href="index.html#hunt">Card Hunt</a><a href="index.html#membership">Membership</a>
+          <a href="shop.html">Catalogue</a><a href="market.html">Market</a><a href="collector-town.html">Collector Town</a><a href="index.html#hunt">Card Hunt</a><a href="index.html#membership">Membership</a>
         </nav>
         <nav aria-label="Trust">
           <a href="index.html#verify">Check a cert</a><a href="index.html#hunt">Portfolio audit</a>
