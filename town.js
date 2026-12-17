@@ -2,6 +2,7 @@
 // All rooms use the same published catalogue and destinations as the main site.
 import { boot } from './app.js';
 import { forSale, isGraded, gradeText, fmtAUD } from './config.js';
+import { smallFront } from './slab.js';
 
 const cfg = await boot('town');
 const canvas=document.querySelector('#town'),ctx=canvas.getContext('2d'),dialog=document.querySelector('#room');
@@ -116,7 +117,7 @@ function showCatalogue(content,kind){
     for(const listing of rows){
       const li=node('li'), link=node('a');link.href='card.html?id='+encodeURIComponent(listing.id);
       if(listing.images?.front){
-        const image=node('img');image.src=listing.images.front;image.alt='';image.loading='lazy';image.decoding='async';
+        const image=node('img');image.src=smallFront(listing);image.alt='';image.loading='lazy';image.decoding='async';
         image.addEventListener('error',()=>image.replaceWith(node('span','◇','town-card-placeholder')),{once:true});link.append(image);
       }else link.append(node('span','◇','town-card-placeholder'));
       const details=node('span');details.append(node('strong',listing.title),node('small',gradeText(listing)));

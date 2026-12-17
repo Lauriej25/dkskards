@@ -9485,7 +9485,8 @@
       "images": {
         "front": "img/bulbasaur-mb-psa10.webp",
         "back": "",
-        "edge": ""
+        "edge": "",
+        "frontSrcset": "img/bulbasaur-mb-psa10-600.webp 600w, img/bulbasaur-mb-psa10.webp 912w"
       },
       "notes": "PSA label reads 2023 Pokemon SV2a JP #001, BULBASAUR, MASTER BALL REVERSE HOLO, GEM MT 10, matching the card (sv2a 001/165). Master Ball pattern holo is clean across the card. Part of the Master Ball starter trio.",
       "provenance": [
@@ -9521,7 +9522,8 @@
       "images": {
         "front": "img/charmander-mb-psa10.webp",
         "back": "",
-        "edge": ""
+        "edge": "",
+        "frontSrcset": "img/charmander-mb-psa10-600.webp 600w, img/charmander-mb-psa10.webp 912w"
       },
       "notes": "PSA label reads 2023 Pokemon SV2a JP #004, CHARMANDER, MASTER BALL REVERSE HOLO, GEM MT 10, matching the card (sv2a 004/165). Master Ball pattern holo is clean across the card. Part of the Master Ball starter trio.",
       "provenance": [
@@ -9557,7 +9559,8 @@
       "images": {
         "front": "img/squirtle-mb-psa10.webp",
         "back": "",
-        "edge": ""
+        "edge": "",
+        "frontSrcset": "img/squirtle-mb-psa10-600.webp 600w, img/squirtle-mb-psa10.webp 912w"
       },
       "notes": "PSA label reads 2023 Pokemon SV2a JP #007, SQUIRTLE, MASTER BALL REVERSE HOLO, GEM MT 10, matching the card (sv2a 007/165). Master Ball pattern holo is clean across the card. Part of the Master Ball starter trio.",
       "provenance": [
@@ -9593,7 +9596,8 @@
       "images": {
         "front": "img/charizard-gx-dp-psa10.webp",
         "back": "",
-        "edge": ""
+        "edge": "",
+        "frontSrcset": "img/charizard-gx-dp-psa10-600.webp 600w, img/charizard-gx-dp-psa10.webp 912w"
       },
       "notes": "PSA label reads 2019 P.M. JPN. Sun & Moon #7, CHARIZARD GX, DETECTIVE PIKACHU, GEM MT 10, matching the card (SMP2 007/024 RR). The movie-style art from the Japanese Detective Pikachu set.",
       "provenance": [
@@ -9629,7 +9633,8 @@
       "images": {
         "front": "img/machamp-1st.webp",
         "back": "",
-        "edge": ""
+        "edge": "",
+        "frontSrcset": "img/machamp-1st-600.webp 600w, img/machamp-1st.webp 912w"
       },
       "notes": "Ungraded. 1st Edition stamp present. Honest condition: a crease runs in from the left edge beside the Pokémon Power text, whitening on every edge and corner, and scratches across the holo. A well-loved copy that still shows off the 1999 holo. Sold as-is in the toploader shown.",
       "provenance": [
@@ -9661,7 +9666,8 @@
       "images": {
         "front": "img/pikachu-jungle.webp",
         "back": "",
-        "edge": ""
+        "edge": "",
+        "frontSrcset": "img/pikachu-jungle-600.webp 600w, img/pikachu-jungle.webp 912w"
       },
       "notes": "Ungraded Jungle Pikachu, unlimited (no 1st Edition stamp). Light edge wear and a softened top-left corner; front surface is clean. Sold in the toploader shown.",
       "provenance": [
@@ -9693,7 +9699,8 @@
       "images": {
         "front": "img/team-rocket-pack.webp",
         "back": "img/team-rocket-pack-back.webp",
-        "edge": ""
+        "edge": "",
+        "frontSrcset": "img/team-rocket-pack-600.webp 600w, img/team-rocket-pack.webp 912w"
       },
       "notes": "Sealed 1st Edition Team Rocket booster pack, Dark Gyarados artwork, 11 cards. Back carries ISBN 0-7430-0025-0 and WOC06174. Front and back photos show the crimps and back seam; ask for more angles before buying.",
       "provenance": [
@@ -10165,7 +10172,8 @@
       "quoteGroup": "ascended",
       "priceAUD": 290,
       "images": {
-        "front": "img/ascended-focused-fighters.webp"
+        "front": "img/ascended-focused-fighters.webp",
+        "frontSrcset": "img/ascended-focused-fighters-600.webp 600w, img/ascended-focused-fighters.webp 1000w"
       },
       "listedAt": "2026-12-03"
     },
@@ -10182,7 +10190,8 @@
       "images": {
         "front": "img/270305.jpg",
         "back": "",
-        "edge": ""
+        "edge": "",
+        "frontSrcset": "img/270305-600.webp 600w, img/270305.jpg 864w"
       },
       "notes": "The photograph shows the slab offered. The asking price is in Australian dollars.",
       "provenance": [],
@@ -10209,7 +10218,8 @@
       "images": {
         "front": "img/270304.jpg",
         "back": "",
-        "edge": ""
+        "edge": "",
+        "frontSrcset": "img/270304-600.webp 600w, img/270304.jpg 864w"
       },
       "notes": "The photograph shows the slab offered. The asking price is in Australian dollars.",
       "provenance": [],
@@ -10236,7 +10246,8 @@
       "images": {
         "front": "img/270303.jpg",
         "back": "",
-        "edge": ""
+        "edge": "",
+        "frontSrcset": "img/270303-600.webp 600w, img/270303.jpg 864w"
       },
       "notes": "The photograph shows the slab offered. The asking price is in Australian dollars.",
       "provenance": [],
@@ -10263,7 +10274,8 @@
       "images": {
         "front": "img/55663873.jpg",
         "back": "",
-        "edge": ""
+        "edge": "",
+        "frontSrcset": "img/55663873-600.webp 600w, img/55663873.jpg 864w"
       },
       "notes": "The photograph shows the slab offered. The asking price is in Australian dollars.",
       "provenance": [],
@@ -10290,7 +10302,8 @@
       "images": {
         "front": "img/172740744.jpg",
         "back": "",
-        "edge": ""
+        "edge": "",
+        "frontSrcset": "img/172740744-600.webp 600w, img/172740744.jpg 864w"
       },
       "notes": "The photograph shows the slab offered. The asking price is in Australian dollars.",
       "provenance": [],
@@ -10317,7 +10330,8 @@
       "images": {
         "front": "img/119364706.jpg",
         "back": "",
-        "edge": ""
+        "edge": "",
+        "frontSrcset": "img/119364706-600.webp 600w, img/119364706.jpg 864w"
       },
       "notes": "The photograph shows the slab offered. The asking price is in Australian dollars.",
       "provenance": [],
@@ -10344,7 +10358,8 @@
       "images": {
         "front": "img/158834851.jpg",
         "back": "",
-        "edge": ""
+        "edge": "",
+        "frontSrcset": "img/158834851-600.webp 600w, img/158834851.jpg 864w"
       },
       "notes": "The photograph shows the slab offered. The asking price is in Australian dollars.",
       "provenance": [],

@@ -7,11 +7,25 @@
       "source": "Firzus/agent-skills",
       "sourceType": "github"
     },
+    "gamification": {
+      "commit": "8ea987d73a3b100ac9edfb71a0db2938586def59",
+      "computedHash": "e375eef2c589b29e65c95a14a775e5ad555baee6090acba1410bc19512828042",
+      "skillPath": "skills/engineering/gamification/SKILL.md",
+      "source": "Firzus/agent-skills",
+      "sourceType": "github"
+    },
     "hairline-create": {
       "commit": "034f4bf9902c6adcf3cf39d82f85e6010cb4e094",
       "computedHash": "e594dafa7ac7f2c02939ba7863b46ee4789375931bc53267dec8b2b029cea3a4",
       "skillPath": "skills/hairline-create/SKILL.md",
       "source": "lucasmarkes/hairline",
+      "sourceType": "github"
+    },
+    "web-assets-optimization": {
+      "commit": "8ea987d73a3b100ac9edfb71a0db2938586def59",
+      "computedHash": "a375ffad282db7f550d70b024437fcacea5567249f6e9b965a581caf6d812dac",
+      "skillPath": "skills/web/web-assets-optimization/SKILL.md",
+      "source": "Firzus/agent-skills",
       "sourceType": "github"
     }
   },

@@ -19,11 +19,23 @@ export function setTilt(slab, x, y) {   // x,y in -1..1
 
 const label = l => `${l.title}, ${l.subtitle}, ${gradeText(l)}.`;
 
+// Phone-sized copy of the front photo, listed in images.frontSrcset as "small 600w, full 912w".
+// It only counts while it still names the current front photo, so swapping the photo in the dashboard
+// never shows the old picture.
+export function frontSrcset(l) {
+  const front = l.images?.front, set = l.images?.frontSrcset;
+  return front && set && set.split(',').some(c => c.trim().split(/\s+/)[0] === front) ? set : '';
+}
+export const smallFront = l => frontSrcset(l) ? frontSrcset(l).split(',')[0].trim().split(/\s+/)[0] : l.images?.front;
+
 // back: 'data' (cert, pop, median, last sales), 'photo' (back image if there is one), or false (tile, no flip)
 export function slabHTML(l, item, { back = 'data', eager = false } = {}) {
   // A real photo already shows the slab and its label, so it fills the face instead of sitting under a drawn label.
   const photo = l.images?.front, img = photo || cardArt(l);
   const backPhoto = back === 'photo' && l.images?.back;
+  const set = photo ? frontSrcset(l) : '';
+  // Shop and rail tiles are about 280px wide on desktop and half the screen on phones; the lot gallery is up to 400px.
+  const sizes = back ? '(max-width: 760px) 76vw, 400px' : '(max-width: 760px) 46vw, 280px';
   const sales = (item?.comps || []).slice(-3).reverse();
   const backFace = !back ? '' : `
     <div class="slab-face slab-back">${backPhoto ? `<img src="${escapeHtml(l.images.back)}" alt="">` : `
@@ -41,7 +53,7 @@ export function slabHTML(l, item, { back = 'data', eager = false } = {}) {
     <div class="slab-body">
       <div class="slab-face slab-front">
         ${photo ? '' : `<div class="slab-label"><b>${escapeHtml(l.title)}</b><span>${escapeHtml(l.subtitle)}</span><span class="grade">${escapeHtml(gradeText(l))}</span></div>`}
-        <div class="zoom-host"><img src="${escapeHtml(img)}" alt="" ${eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>
+        <div class="zoom-host"><img src="${escapeHtml(img)}"${set ? ` srcset="${escapeHtml(set)}" sizes="${sizes}"` : ''} alt="" ${eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>
         <i class="slab-foil"></i><i class="slab-lamp"></i>
       </div>${backFace}
     </div>
