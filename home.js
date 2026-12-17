@@ -2,6 +2,7 @@
 import { boot, qs, ICONS, tileHTML, railArrows, mailto } from './app.js';
 import { forSale, inventoryFor, change, heat, latest, fmtAUD, pctText, dirClass, escapeHtml, spark, gradeText } from './config.js';
 import { initSlabs } from './slab.js';
+import { stamp, recordHunt } from './logbook.js';
 
 const cfg = await boot('home');
 const email = cfg.settings.contactEmail;
@@ -76,6 +77,7 @@ if (ladderCards.length) {
     if (!b) return;
     pick.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
     renderLadder(ladderCards[b.dataset.i]);
+    stamp('ladder');
   });
 } else qs('#ladder').closest('section').hidden = true;
 
@@ -116,6 +118,8 @@ brief.addEventListener('submit', e => {
     brief.budget.focus();
     return;
   }
+  stamp('brief');
+  if (email) recordHunt(f.target);
   if (!email) {
     out.textContent = 'Your brief is ready. Card Hunt enquiries will open when the site launches.';
     return;
@@ -197,9 +201,16 @@ qs('#verifyForm').addEventListener('submit', e => {
     out.innerHTML = `<p class="down">${escapeHtml(cfg.copy.certError)}</p>`;
     return;
   }
+  stamp('cert');
   const ours = (cfg.listings || []).find(l => !l.previewPhoto && l.cert === n && l.grader === grader);
   out.innerHTML = `
     ${ours ? `<p class="panel" style="padding:16px;margin-bottom:12px"><span class="verified">${ICONS.check.replace('<svg', '<svg width="18" height="18"')} In our stock:</span> <a href="card.html?id=${encodeURIComponent(ours.id)}">${escapeHtml(ours.title)}, ${escapeHtml(ours.grader)} ${escapeHtml(ours.grade)}</a> (${ours.status === 'sold' ? 'sold' : fmtAUD(ours.priceAUD)})</p>` : ''}
     <p><a class="btn btn-line" href="${LOOKUP[grader](n)}" target="_blank" rel="noopener">Open ${grader}’s record for ${escapeHtml(n)} ↗</a></p>
     <p class="muted small" style="margin-top:8px">The grader’s own database is the final word. Match the label, the card and the photo on their record.${grader === 'BGS' ? ' Beckett’s lookup opens on their search page; paste the number there.' : ''}</p>`;
 });
+
+/* Logbook: reading the sample report counts once most of the table has been on screen. */
+if ('IntersectionObserver' in window && qs('#reportTable')) {
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { stamp('report'); io.disconnect(); } }, { threshold: 0.6 });
+  io.observe(qs('#reportTable'));
+}

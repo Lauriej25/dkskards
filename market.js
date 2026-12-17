@@ -1,8 +1,10 @@
 // market.js: the Market board — hot / cold / most traded, heat map, recently sold.
 import { boot, qs } from './app.js';
+import { stamp } from './logbook.js';
 import { change, salesIn, heat, latest, spark, fmtAUD, pctText, dirClass, escapeHtml, fmtDate, isAdmin } from './config.js';
 
 const cfg = await boot('market');
+stamp('market');
 const FREE_ROWS = 5;
 const inv = cfg.inventory || [];
 let days = 30, view = 'hot';

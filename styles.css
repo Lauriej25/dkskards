@@ -483,3 +483,12 @@ dialog.viewer .icon-btn{position:fixed;top:calc(12px + env(safe-area-inset-top))
   .topnav-tools{gap:0}
   .topnav-tools .icon-btn{width:38px}
 }
+
+/* Collector's logbook note (only after someone has opened Collector Town) */
+.logbook-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:95;width:min(420px,calc(100% - 32px));
+  display:grid;gap:4px;padding:var(--s-3) var(--s-4);background:var(--case);border:1px solid var(--edge);border-left:3px solid var(--lamp);
+  border-radius:var(--r-ctl);box-shadow:0 12px 32px rgba(0,0,0,.35);font-size:var(--t-small);
+  opacity:0;transform:translate(-50%,8px);transition:opacity .22s var(--ease),transform .22s var(--ease);pointer-events:none}
+.logbook-toast.on{opacity:1;transform:translate(-50%,0)}
+.logbook-toast span{color:var(--steel)}
+@media (max-width:760px){.logbook-toast{bottom:calc(84px + env(safe-area-inset-bottom))}}

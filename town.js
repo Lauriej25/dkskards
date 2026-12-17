@@ -3,8 +3,11 @@
 import { boot } from './app.js';
 import { forSale, isGraded, gradeText, fmtAUD } from './config.js';
 import { smallFront } from './slab.js';
+import { STAMPS, stamp, read as readLogbook, visit, clearNews } from './logbook.js';
 
 const cfg = await boot('town');
+// What changed since this browser's last visit lights that building's windows.
+const town = visit(cfg), news = town.news;
 const canvas=document.querySelector('#town'),ctx=canvas.getContext('2d'),dialog=document.querySelector('#room');
 const player={x:745,y:560,dir:'down',step:0},camera={x:0,y:0};let scene='town',keys=new Set(),last=0,origin=null,path=[],arrival=null,target=null,nearby=null,returnPoint={x:745,y:560};
 const shops=[{x:220,y:190,w:230,h:170,name:'CARD SHOP',sub:'GRADED · SINGLES · SEALED',key:'buy',colour:'#c9d8de',roof:'#6d8395'},{x:970,y:180,w:230,h:170,name:'MARKET HALL',sub:'MARKET · GRADES',key:'sell',colour:'#f2cf8d',roof:'#a17b5d'},{x:230,y:680,w:230,h:165,name:'CARD HUNT LODGE',sub:'FIND YOUR NEXT CARD',key:'trade',colour:'#c5dfb3',roof:'#6e8b74'},{x:990,y:680,w:230,h:165,name:'COLLECTOR CLUB',sub:'MEMBERS · SERVICES',key:'enquire',colour:'#d1c6e7',roof:'#8b819c'}];
@@ -13,7 +16,7 @@ function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y
 function text(t,x,y,c='#fff3d3',size=14){ctx.fillStyle=c;ctx.font=`bold ${size}px monospace`;ctx.textAlign='center';ctx.fillText(t,Math.round(x),Math.round(y))}
 function tree(x,y){rect(x-24,y+12,56,15,'#587553');rect(x-6,y-12,13,35,'#876745');rect(x-24,y-38,48,39,'#34554a');rect(x-31,y-29,62,20,'#34554a');rect(x-23,y-48,46,38,'#49765a');rect(x-16,y-54,31,24,'#6e9164');rect(x-18,y-40,8,8,'#99b17e');rect(x+9,y-17,13,7,'#294b42')}
 function card(x,y,c){rect(x,y,16,23,'#f7d97d');rect(x+2,y+2,12,13,c);rect(x+6,y+5,4,7,'#f8f0ca');rect(x+3,y+17,10,3,'#937b53')}
-function building(s){rect(s.x+8,s.y+15,s.w,s.h+6,'#5b7658');rect(s.x,s.y+36,s.w,s.h-36,'#e1d1ae');rect(s.x,s.y+137,s.w,33,'#a98e69');for(let x=s.x;x<s.x+s.w;x+=24)rect(x,s.y+144,2,25,'#877454');rect(s.x-13,s.y+2,s.w+26,48,'#384a52');rect(s.x-9,s.y-2,s.w+18,42,s.roof);rect(s.x+2,s.y-12,s.w-4,20,s.roof);for(let y=s.y;y<s.y+38;y+=10){rect(s.x-4,y,s.w+8,2,'#ffffff25');for(let x=s.x+((y-s.y)%20?15:0);x<s.x+s.w;x+=24)rect(x,y,2,10,'#172e423e')}rect(s.x+12,s.y+48,s.w-24,26,'#374952');rect(s.x+12,s.y+48,s.w-24,3,s.colour);text(s.name,s.x+s.w/2,s.y+66,s.colour,15);for(const x of [s.x+17,s.x+s.w-65]){rect(x-4,s.y+84,52,48,'#8c765c');rect(x,s.y+87,44,39,'#31596c');rect(x+2,s.y+88,40,5,'#8fcbd0');card(x+4,s.y+98,'#8267a6');card(x+24,s.y+98,'#af6c77')}const dx=s.x+s.w/2;rect(dx-21,s.y+89,42,81,'#705b4e');rect(dx-15,s.y+95,30,75,'#293d48');rect(dx-11,s.y+100,22,31,'#b0d6d2');rect(dx+7,s.y+145,4,4,'#f3d784');rect(dx-28,s.y+170,56,12,'#dfc99b');rect(dx-32,s.y+183,64,8,'#aa976e');text(s.sub,dx,s.y+213,'#314f43',11)}
+function building(s){rect(s.x+8,s.y+15,s.w,s.h+6,'#5b7658');rect(s.x,s.y+36,s.w,s.h-36,'#e1d1ae');rect(s.x,s.y+137,s.w,33,'#a98e69');for(let x=s.x;x<s.x+s.w;x+=24)rect(x,s.y+144,2,25,'#877454');rect(s.x-13,s.y+2,s.w+26,48,'#384a52');rect(s.x-9,s.y-2,s.w+18,42,s.roof);rect(s.x+2,s.y-12,s.w-4,20,s.roof);for(let y=s.y;y<s.y+38;y+=10){rect(s.x-4,y,s.w+8,2,'#ffffff25');for(let x=s.x+((y-s.y)%20?15:0);x<s.x+s.w;x+=24)rect(x,y,2,10,'#172e423e')}rect(s.x+12,s.y+48,s.w-24,26,'#374952');rect(s.x+12,s.y+48,s.w-24,3,s.colour);text(s.name,s.x+s.w/2,s.y+66,s.colour,15);for(const x of [s.x+17,s.x+s.w-65]){rect(x-4,s.y+84,52,48,'#8c765c');const lit=!!news[s.key];rect(x,s.y+87,44,39,lit?'#f3cf86':'#31596c');rect(x+2,s.y+88,40,5,lit?'#fff1c2':'#8fcbd0');card(x+4,s.y+98,'#8267a6');card(x+24,s.y+98,'#af6c77')}const dx=s.x+s.w/2;rect(dx-21,s.y+89,42,81,'#705b4e');rect(dx-15,s.y+95,30,75,'#293d48');rect(dx-11,s.y+100,22,31,'#b0d6d2');rect(dx+7,s.y+145,4,4,'#f3d784');if(news[s.key]){rect(dx+28,s.y+104,10,14,'#384a52');rect(dx+30,s.y+106,6,10,'#ffe7a3')}rect(dx-28,s.y+170,56,12,'#dfc99b');rect(dx-32,s.y+183,64,8,'#aa976e');text(s.sub,dx,s.y+213,'#314f43',11)}
 function person(x,y,colour,dir,step){rect(x-10,y+11,23,7,'#516e52');let walk=Math.sin(step)*3;rect(x-7,y+6,6,10+walk,'#384755');rect(x+2,y+6,6,10-walk,'#384755');rect(x-8,y+14+walk,7,4,'#f6ebc9');rect(x+2,y+14-walk,7,4,'#f6ebc9');rect(x-9,y-9,18,19,colour);rect(x-13,y-5,5,12,'#edb789');rect(x+9,y-5,5,12,'#edb789');rect(x-7,y-24,15,15,'#efbd91');rect(x-9,y-29,19,9,'#7c6750');rect(x+(dir==='left'?-13:dir==='right'?5:-9),y-23,18,4,'#50493e');if(dir!=='up'){rect(x+(dir==='left'?-6:4),y-17,3,3,'#2c333e')}else rect(x-6,y-1,12,12,'#c69559')}
 function drawTown(t){ctx.save();ctx.translate(-Math.round(camera.x),-Math.round(camera.y));rect(0,0,1500,1000,'#78966c');for(let y=0;y<1000;y+=28)for(let x=0;x<1500;x+=28){const n=(x*17+y*11)%71;if(n<22){rect(x+5,y+8,3,5,'#69885e');rect(x+9,y+5,3,8,'#69885e')}if(n>65){rect(x+10,y+10,4,4,'#e3c98d')}}rect(100,430,1300,160,'#b9aa84');rect(685,110,120,800,'#b9aa84');shops.forEach(s=>rect(s.x+s.w/2-33,s.y+170,66,s.key==='buy'||s.key==='sell'?440-s.y-170:80,'#b9aa84'));rect(318,590,65,90,'#b9aa84');rect(1073,590,65,90,'#b9aa84');for(let x=105;x<1390;x+=35){rect(x,440,18,3,'#ab9e75');rect(x+5,574,19,3,'#d8c59a')}rect(1120,440,220,143,'#a39970');rect(1132,448,195,123,'#567f95');rect(1141,458,178,104,'#75a8b4');for(let y=470;y<555;y+=24){for(let x=1146;x<1300;x+=40)rect(x+(Math.floor(t/800)%2)*4,y,17,3,'#b8dcd2')}rect(630,464,53,62,'#81765d');rect(635,460,43,55,'#f1dfad');text('DK',657,481,'#525b49',16);text('TOWN',657,500,'#525b49',11);rect(650,523,9,16,'#81765d');for(const x of [525,895]){rect(x,471,70,12,'#8c6349');rect(x,490,70,9,'#a57a54');rect(x+5,500,5,15,'#695541');rect(x+59,500,5,15,'#695541')}for(let x=145;x<490;x+=24){rect(x,615,8,24,'#e7dcb2');rect(x,621,24,5,'#d1bf98')}for(let x=930;x<1300;x+=24){rect(x,115,8,24,'#e7dcb2');rect(x,121,24,5,'#d1bf98')}for(const [x,y] of [[500,370],[900,375],[185,800],[1280,840],[570,650],[855,700]]){rect(x,y,44,24,'#6e8c58');for(let i=0;i<4;i++){rect(x+i*10+3,y+5,5,7,i%2?'#f0c16f':'#e5a1ba');rect(x+i*10+5,y+12,2,8,'#385e46')}}
 const sprites=[...shops.map(s=>({y:s.y+s.h,draw:()=>building(s)})),...trees.map(a=>({y:a.y,draw:()=>tree(a.x,a.y)})),{y:player.y,draw:()=>person(player.x,player.y,'#d2ad70',player.dir,player.step)},{y:550,draw:()=>person(950,550,'#bb7cc0','left',0)},{y:398,draw:()=>person(475,398,'#d49d58','down',0)}];sprites.sort((a,b)=>a.y-b.y).forEach(s=>s.draw());ctx.restore();}
@@ -70,7 +73,7 @@ function blocked(x,y){const b=bounds();if(x<b.minX||x>b.maxX||y<b.minY||y>b.maxY
 function clearLine(a,b){const steps=Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/4);for(let i=1;i<=steps;i++)if(blocked(a.x+(b.x-a.x)*i/steps,a.y+(b.y-a.y)*i/steps))return false;return true}
 // Cardinal grid routes keep touch destinations reachable around scenery.
 function routeTo(tx,ty,onArrive){stop();const b=bounds();tx=Math.max(b.minX,Math.min(b.maxX,tx));ty=Math.max(b.minY,Math.min(b.maxY,ty));const cols=(scene==='town'?150:96)+1,rows=(scene==='town'?100:60)+1,N=cols*rows;const id=(x,y)=>y*cols+x,point=i=>({x:(i%cols)*10,y:Math.floor(i/cols)*10});const previous=new Int32Array(N);previous.fill(-2);let start=-1,dist=Infinity;for(let yy=-2;yy<=2;yy++)for(let xx=-2;xx<=2;xx++){const gx=Math.round(player.x/10)+xx,gy=Math.round(player.y/10)+yy,p={x:gx*10,y:gy*10},d=Math.hypot(p.x-player.x,p.y-player.y);if(gx>=0&&gx<cols&&gy>=0&&gy<rows&&d<dist&&!blocked(p.x,p.y)&&clearLine(player,p)){start=id(gx,gy);dist=d}}if(start<0){setStatus('Try moving a step, then tap again.');return false}const queue=new Int32Array(N);let head=0,tail=1;queue[0]=start;previous[start]=-1;let best=start,bestD=Infinity;while(head<tail){const n=queue[head++],p=point(n),d=(p.x-tx)**2+(p.y-ty)**2;if(d<bestD){bestD=d;best=n}if(d<=16)break;const gx=n%cols,gy=Math.floor(n/cols);for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const xx=gx+dx,yy=gy+dy;if(xx<0||xx>=cols||yy<0||yy>=rows)continue;const ni=id(xx,yy);if(previous[ni]!==-2||blocked(xx*10,yy*10))continue;previous[ni]=n;queue[tail++]=ni}}const raw=[];for(let n=best;n!==-1;n=previous[n])raw.push(point(n));raw.reverse();let current={x:player.x,y:player.y};while(raw.length){let far=0;for(let i=1;i<raw.length;i++){if(clearLine(current,raw[i]))far=i;else break}current=raw[far];path.push(current);raw.splice(0,far+1)}if(bestD<250&&clearLine(current,{x:tx,y:ty}))path.push({x:tx,y:ty});target=path.at(-1);arrival=bestD<900?onArrive:null;setStatus(onArrive?'On my way…':'Tap somewhere else to change direction.');return true}
-function showRoomGuide(){
+function showRoomGuide(fresh){
   const room=rooms[scene], shortcuts=$('#room-shortcuts');
   $('#location').textContent=room?.name||'Town square';
   $('#map-title').textContent=room?.name||'Town square';
@@ -78,7 +81,14 @@ function showRoomGuide(){
   $('#leave-room').hidden=!room;
   shortcuts.hidden=!room;shortcuts.replaceChildren();
   document.querySelectorAll('[data-room]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.room===scene)));
+  markDestinations();
   if(room){
+    if(fresh){
+      const box=node('div',null,'town-news');box.append(node('h3','New since your last visit'),node('p',fresh.text,'small'));
+      if(fresh.hunt&&readLogbook()?.hunt){const h=readLogbook().hunt;box.append(node('p',`Your brief for ${h.target}, sent ${new Date(h.sentAt).toLocaleDateString('en-AU',{day:'numeric',month:'short'})}. Reports take 48 to 72 hours and arrive by email.`,'small muted'))}
+      else if(fresh.items?.length){const ul=node('ul');fresh.items.slice(0,4).forEach(t=>ul.append(node('li',t)));box.append(ul)}
+      shortcuts.append(box);
+    }
     shortcuts.append(node('h3','Inside this room'));
     room.displays.forEach((display,type)=>{
       const btn=node('button',display.title,'btn btn-line');
@@ -89,7 +99,12 @@ function showRoomGuide(){
 function enterRoom(key){
   const shop=shops.find(s=>s.key===key);if(!shop)return;
   stop();returnPoint={x:shop.x+shop.w/2,y:shop.y+shop.h+60};
-  scene=key;player.x=480;player.y=510;player.dir='up';showRoomGuide();
+  scene=key;player.x=480;player.y=510;player.dir='up';
+  const fresh=news[key];showRoomGuide(fresh);
+  if(fresh){clearNews(key);delete news[key]}
+  const earned=[stamp('walk',{start:true}),key==='enquire'&&stamp('club',{start:true})].filter(Boolean).at(-1);
+  renderLogbook();
+  if(earned){setStatus(`Logbook stamp: ${earned.title}. ${earned.why}`);resize();canvas.focus({preventScroll:true});return}
   setStatus('Tap a display, or choose one from the room guide.');resize();canvas.focus({preventScroll:true});
 }
 function exitRoom(){
@@ -164,4 +179,33 @@ dialog.addEventListener('close',()=>{stop();origin?.focus({preventScroll:true})}
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
 $('#leave-room').onclick=exitRoom;
 $('#interact').onclick=()=>{if(nearby)openInteraction(nearby.type,$('#interact'))};
+// Lit buildings also say so in the building list, for anyone not using the map.
+function markDestinations(){
+  document.querySelectorAll('[data-room]').forEach(b=>{
+    b.querySelector('.town-new')?.remove();
+    const n=news[b.dataset.room];if(!n)return;
+    const tag=node('span',n.text,'town-new');b.querySelector('small')?.after(tag);
+  });
+}
+// The Collector's logbook: eight buying skills. Stays in this browser only.
+function renderLogbook(){
+  const box=$('#logbook');if(!box)return;
+  const got=readLogbook()?.stamps||{},n=STAMPS.filter(s=>got[s.id]).length;
+  $('#logbook-count').textContent=`${n} of ${STAMPS.length}`;
+  $('#logbook-bar').style.setProperty('--done',n/STAMPS.length);
+  const list=$('#logbook-list');list.replaceChildren();
+  for(const s of STAMPS){
+    const li=node('li',null,got[s.id]?'is-done':'');
+    const mark=node('span',got[s.id]?'✓':'',"town-stamp");mark.setAttribute('aria-hidden','true');
+    const body=node('span');
+    if(got[s.id]){body.append(node('strong',s.title),node('small',s.why))}
+    else{const a=node('a',s.title);a.href=s.href;body.append(a)}
+    li.append(mark,body,node('span',got[s.id]?'Stamped':'To do','sr-only'));list.append(li);
+  }
+  $('#logbook-done').hidden=n<STAMPS.length;
+}
+const lit=Object.values(news);
+if(lit.length)setStatus(`Since your last visit: ${lit.map(n=>n.text.charAt(0).toLowerCase()+n.text.slice(1)).join(' · ')}. Lit windows show where.`);
+else if(town.first)setStatus('Welcome to Collector Town. Tap a building to visit. Your logbook is in the town guide.');
+renderLogbook();
 showRoomGuide();resize();requestAnimationFrame(tick);

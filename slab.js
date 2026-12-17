@@ -1,5 +1,6 @@
 // slab.js: the lamp-and-tilt slab. Pointer tilt on desktop, gyroscope on phones, flip by button or scroll.
 import { escapeHtml, fmtAUD, fmtDate, latest, cardArt, gradeText, isGraded } from './config.js';
+import { stamp } from './logbook.js';
 
 export const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -68,6 +69,7 @@ export function initSlabs(root = document) {
     const flip = slab.querySelector('.slab-flip');
     flip?.addEventListener('click', () => {
       slab.classList.toggle('is-flipped');
+      if (slab.classList.contains('is-flipped')) stamp('back');
       flip.textContent = slab.classList.contains('is-flipped') ? 'Turn it back' : 'Turn it over';
     });
     if (reduce) return;

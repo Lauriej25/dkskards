@@ -2,6 +2,7 @@
 import { boot, qs, ICONS, tileHTML, railArrows, mailto, wireDialog } from './app.js';
 import { inventoryFor, forSale, change, salesIn, latest, median, fmtAUD, pctText, dirClass, escapeHtml, fmtDate, cardArt, gradeText, isGraded, kindWord } from './config.js';
 import { slabHTML, initSlabs } from './slab.js';
+import { stamp } from './logbook.js';
 import { loupe } from './loupe.js';
 
 const cfg = await boot('shop');
@@ -149,6 +150,7 @@ function initGallery() {
     qs('#stage').hidden = v === 'edge';
     qs('#edgeView').hidden = v !== 'edge';
     slab.classList.toggle('is-flipped', v === 'back');
+    if (v === 'back') stamp('back');
   }));
 
   const viewer = qs('#viewer'), vImg = qs('img', viewer);

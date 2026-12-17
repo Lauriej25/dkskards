@@ -1,6 +1,6 @@
 # Collector Town: a reason to come back
 
-A plan, not built yet. Written with the `gamification` skill (Firzus/agent-skills), which asks for the objective and behaviours before any mechanic, and an ethics check before building.
+Built on branch `claude/town-return` (see "How it was built" at the end). Written with the `gamification` skill (Firzus/agent-skills), which asks for the objective and behaviours before any mechanic, and an ethics check before building.
 
 ## The idea in one paragraph
 
@@ -31,7 +31,7 @@ Metric: share of Town visitors who come back within 30 days and do one of those 
 ## 4. Loops
 
 - **Short loop**: walk into a building → see what's new or do one useful thing → the logbook stamps it with a one-line note on why it matters → the next suggestion points to a different building.
-- **Long loop**: first visit (onboarding stamps: walk the town, open a slab) → competence stamps (cert check, ladder, sample report, market mover) → endgame: the logbook is complete and the Lodge offers a free 10-minute "what should I collect next" question by message. That's a one-off thank-you they don't know about in advance, which avoids the reward trap.
+- **Long loop**: first visit (onboarding stamps: walk the town, open a slab) → competence stamps (cert check, ladder, sample report, Market board) → endgame: the logbook is complete and the Lodge offers a free 10-minute "what should I collect next" question by message. That's a one-off thank-you they don't know about in advance, which avoids the reward trap.
 - **After the novelty wears off** (month three): the logbook is done, so lit windows carry the return visits. They only light up for real events, so they never go stale or nag.
 
 ## 5. Mechanics kept, and why
@@ -45,7 +45,7 @@ Metric: share of Town visitors who come back within 30 days and do one of those 
 
 **Cut on purpose:** points, leaderboards, streaks, countdowns, "only 1 left", discounts for stamps and mystery rewards. The redesign spec already says the site isn't gamified with timers or urgency, and these would all fail the ethics check below.
 
-The eight stamps: walk the town · open a slab's back label · check a cert · compare grades on the ladder · read the sample report · open a Market mover · set up a Card Hunt brief (sending it is optional) · visit the Collector Club.
+The eight stamps: walk the town · open a slab's back label · check a cert · compare grades on the ladder · read the sample report · read the Market board · set up a Card Hunt brief (sending it is optional) · visit the Collector Club.
 
 ## 6. Ethics check
 
@@ -59,3 +59,11 @@ The eight stamps: walk the town · open a slab's back label · check a cert · c
 1. Store the last-visit time and logbook stamps in localStorage (`dksKardsTown`), with no server involved. Compare against `config.json` for lit windows.
 2. Add a logbook panel to the Town HUD, plus the stamp hook on the existing pages (cert check, ladder, report table, mover links).
 3. Measure the 30-day return-and-act rate before and after, with privacy-friendly analytics or the Card Hunt brief count. If it doesn't move, remove the logbook rather than adding rewards.
+
+## How it was built
+
+- `logbook.js`: the eight stamps, `localStorage` key `dksKardsTown` (stamps, what was seen last visit, a sent brief) and this visit's news in `sessionStorage`, so a refresh doesn't clear it.
+- Lit windows: the Card Shop shows new listings, Market Hall shows tracked cards newly at a 30-day move of 5% or more, and the Collector Club shows new upcoming drops. The Lodge lights up 48 hours after a Card Hunt brief opened the email link. Entering a building shows what's new and turns its windows off for that visit. The building list says the same in text.
+- Stamps: walk the town and visit the Club in the town; read a back label (card page Back tab, or "Turn it over"); compare grades (ladder chips); check a cert; read the sample report (on screen); read the Market board (page load); set up a Card Hunt brief (a valid brief). Outside the town, stamps only count once someone has opened the town, and each one shows a short note.
+- The thank-you note only appears once all eight are stamped.
+- First visit: nothing is lit, because there's nothing to compare with yet.

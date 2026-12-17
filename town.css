@@ -92,3 +92,24 @@
   .town-list img,.town-card-placeholder{width:38px;height:52px}
   .town-list .town-list-price{font-size:.75rem}
 }
+
+/* Return features: news since the last visit and the Collector's logbook */
+.town-new{display:block;margin-top:4px;font-size:.76rem;color:var(--lamp-ink);font-weight:600;line-height:1.35}
+.town-new::before{content:"";display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:var(--lamp);vertical-align:1px}
+.town-news{padding:var(--s-3);border:1px solid var(--edge);border-left:3px solid var(--lamp);border-radius:var(--r-ctl);background:var(--case-2);display:grid;gap:var(--s-1)}
+.town-news h3{font-size:.94rem}
+.town-news ul{margin:0;padding-left:var(--s-4);font-size:var(--t-small);color:var(--steel)}
+.town-logbook{border-top:1px solid var(--edge);padding-top:var(--s-4);display:grid;gap:var(--s-2)}
+.town-logbook-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s-2)}
+.town-logbook-head h3{font-size:1rem}
+.town-logbook-bar{height:4px;border-radius:2px;background:var(--case-2);overflow:hidden}
+.town-logbook-bar i{display:block;height:100%;width:calc(var(--done,0) * 100%);background:var(--lamp);transition:width .3s var(--ease)}
+.town-logbook-list{list-style:none;display:grid;gap:var(--s-1);margin-top:var(--s-1)}
+.town-logbook-list li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:var(--s-2);align-items:start;font-size:var(--t-small);padding:4px 0}
+.town-logbook-list a{color:var(--steel);text-underline-offset:3px}
+.town-logbook-list a:hover{color:var(--acrylic)}
+.town-logbook-list strong{display:block;font-weight:600;line-height:1.3}
+.town-logbook-list small{display:block;color:var(--steel);line-height:1.35;margin-top:2px}
+.town-stamp{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px dashed var(--edge);font-size:.72rem;color:var(--ink)}
+.is-done .town-stamp{border:0;background:var(--lamp)}
+.town-logbook-done{padding:var(--s-3);border-radius:var(--r-ctl);background:var(--case-2);border:1px solid var(--lamp)}
