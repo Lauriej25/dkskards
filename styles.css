@@ -474,3 +474,12 @@ dialog.viewer .icon-btn{position:fixed;top:calc(12px + env(safe-area-inset-top))
 
 .quote-tile .slab.has-photo .slab-front img{object-fit:contain}
 #anniversary-singles{scroll-margin-top:80px}
+
+/* Keep the additional town link comfortable on tablet-sized desktop navigation. */
+@media (min-width:761px) and (max-width:1080px){
+  .topnav .wrap{gap:var(--s-2)}
+  .topnav-links{gap:0}
+  .topnav-links a{padding:8px 6px;font-size:.82rem;white-space:nowrap}
+  .topnav-tools{gap:0}
+  .topnav-tools .icon-btn{width:38px}
+}
